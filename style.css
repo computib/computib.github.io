@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Red Hat Display";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/red-hat-display.woff2") format("woff2");
+}
+
+/* Police variable : un seul fichier pour toutes les graisses. */
+@font-face {
+  font-family: "Red Hat Text";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/red-hat-text.woff2") format("woff2");
+}
+
+:root {
+  --paper: #dff1ef;
+  --ink: #0a3533;
+  --soft: #3f5d5b;
+  --line: #a5ccc8;
+  --focus: #0f7672;
+  --c: #36a8a4;
+  --dot: #f2603a;
+  --text: "Red Hat Text", "Avenir Next", system-ui, sans-serif;
+  --display: "Red Hat Display", "Avenir Next", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0a2a29;
+    --ink: #ffffff;
+    --soft: #c3dcda;
+    --line: #2f5d5a;
+    --focus: #5fd0ca;
+    --c: #5fd0ca;
+    --dot: #ff7d59;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.45 var(--text);
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  padding: 1.75rem 1.5rem;
+}
+
+.word {
+  align-self: flex-start;
+  height: 1.75rem;
+  fill: var(--ink);
+}
+
+.symbol {
+  align-self: flex-end;
+  width: min(76vw, 46svh);
+  min-width: 13rem;
+  margin: -0.25rem -2.5rem 1.5rem 0;
+}
+
+.c { fill: var(--c); }
+.dot { fill: var(--dot); }
+
+h1 {
+  max-width: 5em;
+  font: 700 clamp(3.25rem, 15vw, 4.5rem)/0.98 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  max-width: 29rem;
+  margin-top: 1.125rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+nav { margin-top: auto; padding-top: 2.5rem; }
+
+.entry {
+  display: grid;
+  gap: 0.25rem 1.25rem;
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.name { font-size: 1.1875rem; font-weight: 700; }
+.what { color: var(--soft); }
+
+.entry:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (min-width: 36rem) {
+  .entry { grid-template-columns: 9.5rem 1fr; }
+}
+
+/* Écran large : le symbole mesure 108 % de la hauteur, le texte se place à sa gauche. */
+@media (min-width: 60rem) and (min-aspect-ratio: 5/4) {
+  main {
+    --size: min(108svh, 62vw);
+    justify-content: space-between;
+    gap: 2rem;
+    width: calc(100vw - var(--size) * 0.87 - 1rem);
+    padding: 3.5rem 0 2.375rem clamp(3rem, 5.6vw, 7rem);
+  }
+
+  .word { height: 2.25rem; }
+
+  .symbol {
+    position: fixed;
+    top: calc(50svh - var(--size) / 2);
+    right: calc(var(--size) * -0.14);
+    width: var(--size);
+    height: var(--size);
+    min-width: 0;
+    margin: 0;
+  }
+
+  h1 { font-size: clamp(3.25rem, min(7.2vw, 13svh), 7.5rem); line-height: 0.96; }
+  .intro { font-size: 1.25rem; }
+  nav { margin-top: 0; max-width: 38rem; }
+}
